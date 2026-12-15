@@ -122,7 +122,35 @@ test("frame locator", async({page}) => {
     await page.getByRole("link", {name : "Top"}).click();
 })
 
+test("dynamic table", async ({page})=> {
 
+    const browsername = "Firefox";
+    let output = ""
+    await page.goto("https://testautomationpractice.blogspot.com/");
+    await page.locator("#taskTable").isVisible();
+    const count = await page.locator("//table[@id = 'taskTable']//tbody//tr").count();
+   // const out = await page.locator("//table[@id = 'taskTable']//tbody//tr//td").first().innerText;
+    for(let i = 1; i<=count; i++)
+    {
+        const bow = await page.locator(`//table[@id = 'taskTable']//tbody//tr[${i}]//td[1]`).innerText();
+        
+        if (bow == browsername)
+    {
+       output =  await page.locator(`//table[@id = 'taskTable']//tbody//tr[${i}]//td[contains(text(), '%')]`).innerText();
+    }
+    }
+    console.log(output);
+
+    
+
+    await page.pause();   
+
+
+
+
+
+
+})
 
 
 
