@@ -7,33 +7,36 @@ export class bookEventPage {
     {
         this.navButton =    page.getByTestId('nav-events');
         this.firsteventCard =  page.getByTestId("event-card").first();
-        this.totalEventCard =  page.getByTestId("event-card").count();
-         this.bookNowButton =  getByTestId("book-now-btn");
+        this.totalEventCard =  page.getByTestId("event-card");
+         this.bookNowButton =  page.getByTestId("book-now-btn");
+         
+         this.page = page
+        
 
     }
 
-    async bookingEvent()
+    async bookingEvent(eventName)
     {
             await this.navButton.click();
             await expect(this.firsteventCard).toBeVisible();
             //console.log(await page.getByTestId("event-card").innerText())
-            const count = this.totalEventCard;
+            const count = await this.totalEventCard.count();
             
             
             for(let i = 0; i<count; i++)
             {
-                console.log(await page.getByTestId("event-card").getByRole("heading").nth(i).innerText());
-                let heading = await page.getByTestId("event-card").getByRole("heading").nth(i).innerText();
+                console.log(await this.page.getByTestId("event-card").getByRole("heading").nth(i).innerText());
+                let heading = await this.page.getByTestId("event-card").getByRole("heading").nth(i).innerText();
                 if (heading == eventName)
                 {
-                    const locator = await page.getByTestId("event-card").nth(i);
+                    const locator = await this.page.getByTestId("event-card").nth(i);
                    //console.log(await locator.locator('span', {hasText : '500'}).innerText());
-                   let temp = await locator.locator('span', {hasText : '500'}).innerText();
-                   seatsBeforeBooking = parseInt(temp.match(/\d[\d,]*/)[0].replace(/,/g, ""), 10);
+                   const card = this.page.getByTestId("event-card").filter({ has: this.page.getByRole("heading", { name: eventName, exact: true })});
+                   let temp = await card.locator('span', {hasText : '500'}).innerText();
+                  const seatsBeforeBooking = parseInt(temp.match(/\d[\d,]*/)[0].replace(/,/g, ""), 10);
                    console.log(seatsBeforeBooking);
-                  await locator.this.bookNowButton.click();
-            
-            
+                    await card.getByTestId("book-now-btn").click();
+                    return seatsBeforeBooking
                 }
 
             }

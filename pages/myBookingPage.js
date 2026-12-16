@@ -8,14 +8,15 @@ constructor (page)
 {
     this.countBook= page.getByTestId("booking-card");
     this.bookCount = page.locator(".booking-ref");
+    this.page = page;
 }
 
-async bookingPage()
+async bookingPage(bookingRef, eventName)
 {
-    await expect(page).toHaveURL("https://eventhub.rahulshettyacademy.com/bookings");
+    await expect(this.page).toHaveURL("https://eventhub.rahulshettyacademy.com/bookings");
 
     let countBook = await this.countBook.count();
-    await expect(this.countBook).first().toBeVisible();
+    await expect(this.countBook.first()).toBeVisible();
     let bookCount = await this.bookCount.count();
 
     for (let i = 0; i<bookCount; i++)
@@ -28,7 +29,7 @@ async bookingPage()
 
     
 }
-await page.getByTestId('nav-events').click();
+await this.page.getByTestId('nav-events').click();
 
 }
 }

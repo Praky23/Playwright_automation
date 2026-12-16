@@ -15,7 +15,7 @@ async goTo(baseURL)
 }
 async validLogin(userName, password)
 {
-await 
+
 await this.username.fill(userName);
 await this.password.fill(password);
 await this.signInButton.click();

@@ -6,7 +6,7 @@ export class eventBook{
 
 constructor (page){
     this.bookticket =  page.getByText("Book Tickets");
-    this.ticketCount =  expect(page.locator('#ticket-count'));
+    this.ticketCount =  page.locator('#ticket-count');
     this.fullName = page.getByLabel("Full Name");
     this.emailfield = page.getByLabel("Email");
     this.phNumber = page.getByPlaceholder("+91 98765 43210");
@@ -17,16 +17,16 @@ constructor (page){
 
     }
 
-    async eventBook() {
-        expect(await this.bookticket).toBeVisible();
-        expect(await expect(this.ticketCount).toContainText('1'));
+    async eventBook(userName) {
+        await expect( this.bookticket).toBeVisible();
+        await expect(this.ticketCount).toContainText('1');
         await this.fullName.fill("Prakash");
         await this.emailfield.fill(userName);
         await this.phNumber.fill("1234567890");
         await this.confirmBtn.click();
         await expect(this.sucessMsg).toBeVisible();
         console.log(await this.bookRef.innerText());
-        bookingRef = await this.bookRef.innerText();
+        const bookingRef = await this.bookRef.innerText();
         await this.viewMyBooking.click();
               
     }

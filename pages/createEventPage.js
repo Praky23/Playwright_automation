@@ -24,7 +24,7 @@ constructor (page)
 async createValidEvent(eventName,des,drop,cityname,place,rate,seatCount) 
 {
     await this.browseEventButton.isVisible();
-    await this.page.waitForLoadState('networkidle');
+    //await this.page.waitForLoadState('networkidle');
     await this.adminButton.click();
     await expect(this.manageEventButton).toBeVisible();
     await this.page.waitForLoadState('networkidle');

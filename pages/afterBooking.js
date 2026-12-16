@@ -1,4 +1,5 @@
 import { expect } from "@playwright/test";
+import { bookEventPage } from "./bookEventPage";
 
 export class afterBooking {
     /** @param {import('@playwright/test').Page} page */
@@ -6,17 +7,17 @@ export class afterBooking {
     constructor(page)
     {
         this.eventCard = page.getByTestId("event-card");
-        
+        this.page = page;
 
     }
 
     
-async afterBookigvalidation(){
-await expect(this.eventCard).first().toBeVisible();
+async afterBookigvalidation(eventName,seatsAfterBooking,seatsBeforeBooking){
+await expect(this.eventCard.first()).toBeVisible();
 const countlater =  await this.eventCard.count();
 
 
-for(let i = 0; i<count; i++)
+for(let i = 0; i<countlater; i++)
 {
     console.log(await this.eventCard.getByRole("heading").nth(i).innerText());
     let heading = await this.eventCard.getByRole("heading").nth(i).innerText();
@@ -28,13 +29,11 @@ for(let i = 0; i<count; i++)
        seatsAfterBooking = parseInt(temp.match(/\d[\d,]*/)[0].replace(/,/g, ""), 10);
        console.log(seatsAfterBooking);
       
-
-
     }
 }
-await page.screenshot({ path: 'screenshots/home.png' });
+await this.page.screenshot({ path: 'screenshots/home.png' });
 await expect(seatsAfterBooking).toBe(seatsBeforeBooking-1);
-await page.pause();
+await this.page.pause();
 };
 
 
