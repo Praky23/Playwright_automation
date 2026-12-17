@@ -6,17 +6,11 @@ import { bookEventPage } from '../pages/bookEventPage';
 import { eventBook } from '../pages/eventBook';
 import { myBookingPage } from '../pages/myBookingPage';
 import { afterBooking } from '../pages/afterBooking';
+import testData from '../Utils/testdata.json' with { type: 'json' };
 
-const userName = "prakashamirthalingam23@gmail.com";
-const password = "Prakash@98";
-const eventName = "Testing Event"
-const des = "highly recomended"
-const drop = "Sports"
-const cityname = "Chennai"
-const place = "Nehru statdium"
-const rate = "200.0"
-const seatCount = "500"
-const baseURL = "https://eventhub.rahulshettyacademy.com/";
+import { POmanager } from '../pages/POmanager';
+
+
 
 test("Creating one full event", async({page}) => {
 
@@ -24,35 +18,37 @@ test("Creating one full event", async({page}) => {
 let  seatsAfterBooking = 0;
 let bookingRef = "";
 
+const ob = new POmanager(page);
+
 
 //login page
-const lp = new loginPage(page)
-await lp.goTo(baseURL)
-await lp.validLogin(userName, password)
+const lp = ob.getloginpage()
+await lp.goTo(process.env.BASE_URL_QA)
+await lp.validLogin(process.env.USERNAME_QA, process.env.PASSWORD_QA)
 
 //creating event page
 
-const ep = new createEventPage(page)
-await ep.createValidEvent(eventName,des,drop,cityname,place,rate,seatCount);
+const ep =ob.getcreateEventPage()
+await ep.createValidEvent(testData.eventName,testData.eventName,testData.drop,testData.cityname,testData.place,testData.rate,testData.seatCount);
 
 
 //booking events page validation
-const BE = new bookEventPage(page)
-const seatsBeforeBooking = await BE.bookingEvent(eventName);
+const BE =ob.getbookEventPage()
+const seatsBeforeBooking = await BE.bookingEvent(testData.eventName);
 
 
 // Booking an respective event
-const bookEvent = new eventBook(page);
-await bookEvent.eventBook(userName);
+const bookEvent = ob.geteventBookPage();
+await bookEvent.eventBook(process.env.USERNAME_QA);
 
 // verify in mybooking page
-const mybp = new myBookingPage(page);
-await mybp.bookingPage(bookingRef, eventName);
+const mybp = ob.getmyBookingPage();
+await mybp.bookingPage(bookingRef, testData.eventName);
 
 
 // seat reduction validation in evets page
-const afterB = new afterBooking(page)
-await afterB.afterBookigvalidation(eventName,seatsAfterBooking,seatsBeforeBooking);
+const afterB =ob.getafterBookingPage()
+await afterB.afterBookigvalidation(testData.eventName,seatsAfterBooking,seatsBeforeBooking);
  });
 
 
